@@ -26,7 +26,7 @@ if (!Array.isArray(data.recent_releases) || data.recent_releases.length < 1 || d
 }
 const recentLinks = data.recent_releases.map(song => {
   if (typeof song.title !== 'string' || !song.title.trim()) throw new Error('Recent release title required');
-  return `<a href="${external(song.url)}"><span>${escape(song.title)}</span>${arrow}</a>`;
+  return `<a href="${external(song.url)}"><span><strong>${escape(song.title)}</strong>${song.description ? `<small>${escape(song.description)}</small>` : ''} </span>${arrow}</a>`;
 }).join('');
 const html = `<!doctype html>
 <html lang="en">

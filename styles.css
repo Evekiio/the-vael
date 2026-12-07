@@ -33,3 +33,5 @@
  .social-link small{font-size:12px}
  .section-heading>p,.album-description,.feature-copy>p:not(.eyebrow),.about-copy{font-size:14px}
 }
+
+.recent-list strong{display:block;font-weight:600}.recent-list small{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:8px}
