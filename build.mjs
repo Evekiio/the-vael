@@ -1,8 +1,10 @@
 import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const styleName = `styles.${createHash('sha256').update(await readFile(path.join(root, 'styles.css'))).digest('hex').slice(0, 12)}.css`;
 const data = JSON.parse(await readFile(path.join(root, 'content.json'), 'utf8'));
 const escape = (value) => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const external = (url) => {
@@ -54,7 +56,7 @@ const html = `<!doctype html>
   <meta name="twitter:image" content="${external(data.url)}assets/share.jpg">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="${styleName}">
   <script type="application/ld+json">${JSON.stringify({ '@context':'https://schema.org', '@type':'MusicGroup', name:data.name, url:data.url, description:data.description, image:`${data.url}assets/share.jpg`, sameAs:data.socials.map(s=>s.url) }).replace(/</g,'\\u003c')}</script>
   <script src="app.js" defer></script>
 </head>
@@ -116,6 +118,7 @@ const html = `<!doctype html>
 await mkdir(path.join(root,'dist'),{recursive:true});
 await writeFile(path.join(root,'dist','index.html'),html);
 for (const file of ['styles.css','app.js','privacy.html','404.html','robots.txt','.nojekyll']) await cp(path.join(root,file),path.join(root,'dist',file));
+await cp(path.join(root,'styles.css'),path.join(root,'dist',styleName));
 await cp(path.join(root,'assets'),path.join(root,'dist','assets'),{recursive:true});
 await writeFile(path.join(root,'dist','sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${data.url}</loc></url><url><loc>${data.url}privacy.html</loc></url></urlset>`);
 console.log('Built dependency-free static hub in dist/');
