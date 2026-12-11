@@ -43,6 +43,11 @@
   },
   "recent_releases": [
     {
+      "title": "Light Work",
+      "description": "A shadow offers relief. The answer is a choice.",
+      "url": "https://www.youtube.com/watch?v=DsYlCmpuyQ0"
+    },
+    {
       "title": "Heaven Has a Shadow",
       "description": "Face the darkness within and choose what leads.",
       "url": "https://www.youtube.com/watch?v=v62UvnNnIlI"
@@ -51,10 +56,6 @@
       "title": "Game Over",
       "description": "Step out of the loop and take back your next move.",
       "url": "https://www.youtube.com/watch?v=cjZMzRI1QcA"
-    },
-    {
-      "title": "The Saint Who Sold Me Shame",
-      "url": "https://www.youtube.com/watch?v=om8RSjky524"
     }
   ],
   "songs": [
